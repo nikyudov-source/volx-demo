@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLX — шоколад, в котором живёт сказка</title>
+<meta name="description" content="Имиджевый сайт премиального шоколада VOLX: четыре вкуса, история бренда, производство и где купить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2e7d4;
+  --bg2:#eaddc3;
+  --surface:#fbf4e6;
+  --ink:#33200f;
+  --ink-dim:#6d4f31;
+  --gold:#a87c1f;
+  --gold-bright:#c99937;
+  --crimson:#a3282f;
+  --line:rgba(96,58,20,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Golos Text',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+  background:rgba(251,244,230,.8);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;letter-spacing:.14em;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:6px;list-style:none}
+nav a{
+  text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-dim);
+  padding:10px 14px;border-radius:999px;transition:color .2s,background .2s;
+}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:rgba(168,124,31,.14)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.burger{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:44px;cursor:pointer;color:var(--ink);
+}
+.burger svg{display:block;margin:auto}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100dvh;display:flex;align-items:flex-end;
+  isolation:isolate;overflow:hidden;
+}
+.hero__bg{
+  position:absolute;inset:-4%;z-index:-2;
+  background:url('assets/img/web/hero.jpg') center/cover no-repeat;
+  animation:kenburns 24s ease-in-out infinite alternate;
+}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.07) translateY(-1.5%)}}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(28,14,6,.4) 0%,rgba(28,14,6,.08) 35%,rgba(28,14,6,.88) 82%,rgba(28,14,6,.97) 100%);
+}
+.hero__inner{padding:0 24px 96px;max-width:1200px;margin:0 auto;width:100%;color:#f5e8d3}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:#ffd98a;border:1.5px solid rgba(255,217,138,.55);border-radius:999px;padding:13px 26px;margin-bottom:26px;
+  background:rgba(28,14,6,.5);
+  box-shadow:0 0 24px rgba(255,190,90,.35), inset 0 0 18px rgba(255,190,90,.12);
+  position:relative;overflow:hidden;
+}
+.eyebrow::before{
+  content:'';width:9px;height:9px;border-radius:50%;background:#ffd98a;flex:none;
+  box-shadow:0 0 10px #ffbe5a;animation:pulseDot 2.2s ease-in-out infinite;
+}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.eyebrow::after{
+  content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,233,176,.35),transparent);
+  animation:shimmer 3.6s ease-in-out infinite;
+}
+@keyframes shimmer{0%{left:-70%}55%{left:130%}100%{left:130%}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(44px,7.5vw,96px);line-height:1.02;max-width:12ch;
+}
+.hero h1 em{font-style:italic;color:#ffd98a}
+.hero p{max-width:52ch;margin:22px 0 34px;color:#e6d3b6;font-size:18px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+  font:600 15px 'Golos Text',sans-serif;text-decoration:none;
+  padding:16px 32px;border-radius:999px;border:1px solid transparent;
+  transition:transform .2s ease-out,box-shadow .2s ease-out,background .2s,color .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn--gold{background:var(--gold-bright);color:#33200f;box-shadow:0 6px 28px rgba(201,153,55,.45)}
+.btn--gold:hover,.btn--gold:focus-visible{transform:translateY(-2px);box-shadow:0 10px 36px rgba(201,153,55,.6)}
+.btn--ghost{border-color:rgba(255,217,138,.45);color:#f5e8d3;background:rgba(28,14,6,.35);margin-left:12px}
+.btn--ghost:hover,.btn--ghost:focus-visible{border-color:#ffd98a;color:#ffd98a}
+.spark{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9b0 0%,rgba(255,233,176,0) 70%);pointer-events:none;z-index:-1;animation:floatUp linear infinite}
+@keyframes floatUp{from{transform:translateY(0);opacity:0}12%{opacity:.9}88%{opacity:.7}to{transform:translateY(-46vh);opacity:0}}
+
+/* ---------- sections ---------- */
+section{padding:110px 24px}
+.wrap{max-width:1200px;margin:0 auto}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.4vw,56px);font-weight:600;line-height:1.08}
+.sec-head p{color:var(--ink-dim);margin-top:16px}
+.tag{
+  display:inline-block;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:8px 18px;margin-bottom:24px;
+  background:rgba(251,244,230,.6);
+}
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease-out,transform .7s ease-out}
+.js .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .hero__bg{animation:none}
+  .spark{animation:none;opacity:.5}
+  .eyebrow::after,.eyebrow::before{animation:none}
+}
+
+/* flavors */
+.flavors{background:var(--bg2)}
+.flavor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.flavor{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 6px 20px rgba(80,48,16,.08);
+  transition:transform .25s ease-out,box-shadow .25s ease-out,border-color .25s;
+}
+.flavor:hover{transform:translateY(-8px);border-color:rgba(168,124,31,.6);box-shadow:0 22px 48px rgba(80,48,16,.22)}
+.flavor img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s ease-out}
+.flavor:hover img{transform:scale(1.06)}
+.flavor__body{padding:22px 22px 26px}
+.flavor__tag{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.flavor h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;margin:8px 0 8px}
+.flavor p{font-size:15px;color:var(--ink-dim)}
+
+/* story */
+.story .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.story img{border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(80,48,16,.25)}
+.story h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.2vw,54px);font-weight:600;line-height:1.1;margin-bottom:22px}
+.story p{color:var(--ink-dim);margin-bottom:16px}
+.story .sign{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--gold);margin-top:26px}
+
+/* craft */
+.craft{position:relative;isolation:isolate;color:#f5e8d3}
+.craft::before{
+  content:'';position:absolute;inset:0;z-index:-2;
+  background:url('assets/img/web/craft.jpg') center/cover fixed no-repeat;
+}
+.craft::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(30,16,8,.82) 18%,rgba(30,16,8,.82) 82%,var(--bg) 100%)}
+.craft .sec-head p{color:#e0cba9}
+.craft .tag{color:#ffd98a;border-color:rgba(255,217,138,.4);background:rgba(28,14,6,.45)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.fact{
+  background:rgba(28,14,6,.7);border:1px solid rgba(255,217,138,.25);border-radius:18px;padding:28px 24px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.fact b{display:block;font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:#ffd98a;line-height:1;margin-bottom:10px}
+.fact span{font-size:14px;color:#e0cba9}
+
+/* buy */
+.buy .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.shop{
+  display:flex;flex-direction:column;gap:8px;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px 30px;
+  box-shadow:0 6px 20px rgba(80,48,16,.08);
+  transition:transform .25s ease-out,border-color .25s,box-shadow .25s;
+}
+.shop:hover,.shop:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 44px rgba(80,48,16,.2)}
+.shop b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600}
+.shop span{color:var(--ink-dim);font-size:15px}
+.shop .go{margin-top:14px;color:var(--gold);font-weight:600;font-size:14px}
+
+/* partners */
+.partners{background:var(--bg2)}
+.partners .box{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;
+  background:linear-gradient(135deg,#fbf1dc,#f0dfbc);border:1px solid var(--line);border-radius:28px;padding:56px;
+  box-shadow:0 14px 40px rgba(80,48,16,.12);
+}
+.partners h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.6vw,46px);font-weight:600;line-height:1.12;margin-bottom:18px}
+.partners p{color:var(--ink-dim);margin-bottom:28px}
+.partners ul{list-style:none;display:grid;gap:14px}
+.partners li{position:relative;padding-left:28px;color:var(--ink-dim);font-size:15.5px}
+.partners li::before{content:'';position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--gold),rgba(168,124,31,.2))}
+
+/* contacts */
+.contacts .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contacts h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,52px);font-weight:600;line-height:1.1;margin-bottom:20px}
+.contacts .info p{color:var(--ink-dim);margin-bottom:14px}
+.contacts .info a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(168,124,31,.4)}
+.contacts .info a:hover{border-bottom-color:var(--gold)}
+.legal{font-size:13px;color:#967952;margin-top:34px}
+.person{
+  display:flex;align-items:center;gap:18px;margin:26px 0;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 20px;
+  box-shadow:0 8px 24px rgba(80,48,16,.1);max-width:420px;
+}
+.person img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-bright)}
+.person b{display:block;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.2}
+.person span{font-size:14px;color:var(--ink-dim)}
+form{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 10px 30px rgba(80,48,16,.1)}
+label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+input,textarea{
+  width:100%;background:#fffdf7;border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);font:400 16px 'Golos Text',sans-serif;padding:14px 16px;margin-top:8px;
+  transition:border-color .2s;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+.field-err{color:var(--crimson);font-size:13px;min-height:18px;margin-top:4px}
+.form-ok{
+  display:none;background:rgba(168,124,31,.12);border:1px solid var(--gold);
+  border-radius:14px;padding:18px 20px;color:var(--ink);font-weight:500;
+}
+form.sent .form-ok{display:block}
+
+footer{border-top:1px solid var(--line);padding:34px 24px;text-align:center;color:#967952;font-size:14px}
+
+/* ---------- mobile ---------- */
+@media (max-width:1024px){
+  .flavor-grid{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .buy .cards{grid-template-columns:1fr}
+  .story .cols,.contacts .cols,.partners .box{grid-template-columns:1fr;gap:40px}
+  .partners .box{padding:40px 28px}
+}
+@media (max-width:640px){
+  section{padding:72px 18px}
+  nav{
+    position:fixed;inset:73px 12px auto 12px;background:rgba(251,244,230,.98);
+    border:1px solid var(--line);border-radius:18px;padding:10px;
+    opacity:0;pointer-events:none;transform:translateY(-8px);
+    transition:opacity .2s,transform .2s;
+  }
+  nav.open{opacity:1;pointer-events:auto;transform:none}
+  nav ul{flex-direction:column}
+  nav a{display:block;padding:14px 16px}
+  .burger{display:block}
+  .flavor-grid,.facts{grid-template-columns:1fr}
+  .btn--ghost{margin-left:0;margin-top:12px}
+  .hero__inner{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">VO<span>LX</span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="Открыть меню">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav id="mainnav">
+    <ul>
+      <li><a href="#flavors">Вкусы</a></li>
+      <li><a href="#story">История</a></li>
+      <li><a href="#craft">Производство</a></li>
+      <li><a href="#buy">Где купить</a></li>
+      <li><a href="#partners">Партнёрам</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- 1. Главный экран с анимацией -->
+<div class="hero" id="top">
+  <div class="hero__bg" role="img" aria-label="Сказочный шоколадный лес: девочка в красном капюшоне и рыжая лиса идут по светящейся тропе"></div>
+  <div class="hero__inner">
+    <span class="eyebrow reveal">Премиальный шоколад ручной работы</span>
+    <h1 class="reveal">Шоколад, в котором живёт <em>сказка</em></h1>
+    <p class="reveal">VOLX — это целый иллюстрированный мир: лиса и девочка проведут вас по четырём вкусам, от лесных ягод до фисташки в лепестках розы.</p>
+    <div class="reveal">
+      <a class="btn btn--gold" href="#flavors">Попробовать сказку</a>
+      <a class="btn btn--ghost" href="#story">История бренда</a>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Четыре вкуса -->
+<section class="flavors" id="flavors">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Четыре вкуса</span>
+      <h2>Каждая плитка — своя глава сказки</h2>
+      <p>Авторские сочетания начинок в шоколаде из отборных какао-бобов. Выбирайте свою историю.</p>
+    </div>
+    <div class="flavor-grid">
+      <article class="flavor reveal">
+        <img src="assets/img/web/flavor-berry.jpg" alt="Тёмный шоколад с лесными ягодами и лисьим хвостом" loading="lazy">
+        <div class="flavor__body">
+          <span class="flavor__tag">Тёмный · 70%</span>
+          <h3>Лесные ягоды</h3>
+          <p>Клюква и брусника в глубоком тёмном шоколаде — как тропа через осенний лес.</p>
+        </div>
+      </article>
+      <article class="flavor reveal">
+        <img src="assets/img/web/flavor-caramel.jpg" alt="Молочный шоколад с солёной карамелью и мёдом" loading="lazy">
+        <div class="flavor__body">
+          <span class="flavor__tag">Молочный · 42%</span>
+          <h3>Карамель и мёд</h3>
+          <p>Тянущаяся солёная карамель и цветочный мёд — тёплый камин в хижине шоколатье.</p>
+        </div>
+      </article>
+      <article class="flavor reveal">
+        <img src="assets/img/web/flavor-orange.jpg" alt="Тёмный шоколад с апельсином и пряностями" loading="lazy">
+        <div class="flavor__body">
+          <span class="flavor__tag">Тёмный · 64%</span>
+          <h3>Апельсин и пряности</h3>
+          <p>Кандированный апельсин, корица и бадьян — искры костра в зимнюю ночь.</p>
+        </div>
+      </article>
+      <article class="flavor reveal">
+        <img src="assets/img/web/flavor-pistachio.jpg" alt="Белый шоколад с фисташкой и лепестками розы" loading="lazy">
+        <div class="flavor__body">
+          <span class="flavor__tag">Белый · 34%</span>
+          <h3>Фисташка и роза</h3>
+          <p>Нежный белый шоколад, рубленая фисташка и лепестки розы — сон на рассвете.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. История бренда -->
+<section class="story" id="story">
+  <div class="wrap cols">
+    <img class="reveal" src="assets/img/web/story.jpg" alt="Шоколатье показывает девочке и лисе свежие конфеты в уютной мастерской" loading="lazy">
+    <div class="reveal">
+      <span class="tag">История бренда</span>
+      <h2>Мастерская на краю волшебного леса</h2>
+      <p>VOLX родился из семейной рецептуры и детской сказки о девочке, которую рыжая лиса привела в шоколадный лес. Мы верим: хороший шоколад — это не продукт, а путешествие.</p>
+      <p>Поэтому каждую плитку мы делаем вручную небольшими партиями, а персонажи с обложки «провожают» вас по сайту и по вкусу — от первого экрана до последней дольки.</p>
+      <p>Наша философия проста: честные ингредиенты, медленный процесс и немного магии в каждой плитке.</p>
+      <p class="sign">— семья VOLX</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Ингредиенты и производство -->
+<section class="craft" id="craft">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Производство</span>
+      <h2>Из какао-бобов — медленно и честно</h2>
+      <p>Мы контролируем весь путь: от отбора бобов до темперирования и упаковки в нашей мастерской.</p>
+    </div>
+    <div class="facts">
+      <div class="fact reveal"><b>72</b><span>часа кончирования для шелковистой текстуры</span></div>
+      <div class="fact reveal"><b>100%</b><span>натуральные ингредиенты, без пальмового масла</span></div>
+      <div class="fact reveal"><b>4</b><span>страны происхождения какао-бобов: Эквадор, Перу, Гана, Мадагаскар</span></div>
+      <div class="fact reveal"><b>0</b><span>консервантов и ароматизаторов «идентичных натуральным»</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Где купить -->
+<section class="buy" id="buy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Где купить</span>
+      <h2>Найдите VOLX на маркетплейсах</h2>
+      <p>Онлайн-продажи на сайте не нужны — встречайте нас там, где вам удобно заказывать.</p>
+    </div>
+    <div class="cards">
+      <a class="shop reveal" href="https://www.wildberries.ru" target="_blank" rel="noopener">
+        <b>Wildberries</b>
+        <span>Все четыре вкуса и подарочные наборы с доставкой по России.</span>
+        <span class="go">Перейти →</span>
+      </a>
+      <a class="shop reveal" href="https://www.ozon.ru" target="_blank" rel="noopener">
+        <b>Ozon</b>
+        <span>Плитки и наборы, частые акции и быстрая доставка в пункты выдачи.</span>
+        <span class="go">Перейти →</span>
+      </a>
+      <a class="shop reveal" href="https://market.yandex.ru" target="_blank" rel="noopener">
+        <b>Яндекс Маркет</b>
+        <span>Официальная витрина бренда и отзывы покупателей.</span>
+        <span class="go">Перейти →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Партнёрам -->
+<section class="partners" id="partners">
+  <div class="wrap">
+    <div class="box reveal">
+      <div>
+        <span class="tag">Магазинам и дистрибьюторам</span>
+        <h2>Возьмите сказку на свою полку</h2>
+        <p>Мы открыты к сотрудничеству с магазинами, кофейнями и дистрибьюторами. Помогаем с материалами, дегустациями и обучением персонала.</p>
+        <a class="btn btn--gold" href="#contacts">Стать партнёром</a>
+      </div>
+      <ul>
+        <li>Гибкие условия первой закупки и отсрочка для постоянных партнёров</li>
+        <li>Фирменные витрины, шелфтокеры и POS-материалы</li>
+        <li>Дегустационные наборы для вашей команды</li>
+        <li>Совместные акции и упоминания в наших соцсетях</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Контакты -->
+<section class="contacts" id="contacts">
+  <div class="wrap cols">
+    <div class="info reveal">
+      <span class="tag">Контакты</span>
+      <h2>Напишите нам</h2>
+      <p>Вопросы о вкусах, сотрудничестве или просто хотите поделиться впечатлением — мы читаем всё.</p>
+      <div class="person">
+        <img src="assets/img/web/buyer.jpg" alt="Персональный менеджер VOLX" width="72" height="72">
+        <div>
+          <b>Ваш персональный гид по сказке</b>
+          <span>Отвечает лично, обычно в течение часа</span>
+        </div>
+      </div>
+      <p>Почта: <a href="mailto:hello@volx.ru">hello@volx.ru</a><br>
+      Телефон: <a href="tel:+78000000000">8 800 000-00-00</a><br>
+      Мы в соцсетях: Telegram · VK</p>
+      <p class="legal">ООО «ВОЛКС», ИНН 0000000000. © 2026 VOLX. Все права защищены. Информация на сайте не является публичной офертой. Отзывы и публикации появятся здесь позже.</p>
+    </div>
+    <form id="contact-form" class="reveal" novalidate>
+      <div>
+        <label for="f-name">Имя</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+        <div class="field-err" id="err-name"></div>
+      </div>
+      <div>
+        <label for="f-contact">Email или телефон</label>
+        <input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="Куда ответить">
+        <div class="field-err" id="err-contact"></div>
+      </div>
+      <div>
+        <label for="f-msg">Сообщение</label>
+        <textarea id="f-msg" name="message" placeholder="Расскажите, чем помочь"></textarea>
+        <div class="field-err" id="err-msg"></div>
+      </div>
+      <button class="btn btn--gold" type="submit">Отправить сообщение</button>
+      <div class="form-ok" role="status">Спасибо! Сообщение отправлено — лиса уже бежит с ним в мастерскую. 🦊</div>
+    </form>
+  </div>
+</section>
+
+<footer>VOLX — шоколад, в котором живёт сказка · Демо-версия сайта по брифу (v2, светлая палитра)</footer>
+
+<script src="src/main.js"></script>
+</body>
+</html>
